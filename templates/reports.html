@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Clinic Reports</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Patients</h3>
+        <p class="stat-number">{{ total_patients }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Total Appointments</h3>
+        <p class="stat-number">{{ total_appointments }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Total Revenue</h3>
+        <p class="stat-number">${{ "%.2f"|format(total_revenue) }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Pending Payments</h3>
+        <p class="stat-number">${{ "%.2f"|format(pending_payments) }}</p>
+    </div>
+</div>
+
+<div class="data-table">
+    <h3>Appointment Statistics</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stat in appointment_stats %}
+            <tr>
+                <td>{{ stat[0] }}</td>
+                <td>{{ stat[1] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

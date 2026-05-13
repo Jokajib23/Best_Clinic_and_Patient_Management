@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Appointment Management</h2>
+
+<div class="form-container">
+    <h3>Book New Appointment</h3>
+    <form method="POST" action="/book_appointment">
+        <select name="patient_id" required>
+            <option value="">Select Patient</option>
+            {% for patient in patients %}
+            <option value="{{ patient[0] }}">{{ patient[1] }}</option>
+            {% endfor %}
+        </select>
+        
+        <select name="doctor_id" required>
+            <option value="">Select Doctor</option>
+            {% for doctor in doctors %}
+            <option value="{{ doctor[0] }}">{{ doctor[1] }} - {{ doctor[2] }}</option>
+            {% endfor %}
+        </select>
+        
+        <input type="date" name="appointment_date" required>
+        <input type="time" name="appointment_time" required>
+        <textarea name="reason" placeholder="Reason for visit"></textarea>
+        
+        <button type="submit" class="btn">Book Appointment</button>
+    </form>
+</div>
+
+<div class="data-table">
+    <h3>Appointments List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment[0] }}</td>
+                <td>{{ appointment[1] }}</td>
+                <td>{{ appointment[2] }}</td>
+                <td>{{ appointment[3] }}</td>
+                <td>{{ appointment[4] }}</td>
+                <td>{{ appointment[5] }}</td>
+                <td>
+                    {% if appointment[5] == 'scheduled' %}
+                    <a href="/cancel_appointment/{{ appointment[0] }}" class="btn-small">Cancel</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

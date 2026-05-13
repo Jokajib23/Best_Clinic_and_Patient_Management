@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .profile-container {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 30px;
+    }
+    
+    .profile-sidebar {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 48px;
+        color: white;
+    }
+    
+    .profile-name {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .profile-role {
+        color: #667eea;
+        margin-bottom: 20px;
+    }
+    
+    .profile-info {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    
+    .info-row {
+        display: flex;
+        padding: 15px 0;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .info-label {
+        width: 150px;
+        font-weight: bold;
+        color: #666;
+    }
+    
+    .info-value {
+        flex: 1;
+        color: #333;
+    }
+    
+    .btn-edit {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="profile-container">
+    <div class="profile-sidebar">
+        <div class="profile-avatar">
+            {{ user[2][0] if user and user[2] else '👤' }}
+        </div>
+        <div class="profile-name">{{ user[2] if user else session.user_fullname }}</div>
+        <div class="profile-role">{{ user[4]|capitalize if user else session.user_role|capitalize }}</div>
+        <hr>
+        <p style="margin-top: 15px; color: #666;">Member since</p>
+        <p>{{ user[6] if user and user[6] else 'N/A' }}</p>
+    </div>
+    
+    <div class="profile-info">
+        <h3>Personal Information</h3>
+        <div class="info-row">
+            <div class="info-label">Username:</div>
+            <div class="info-value">{{ user[1] if user else session.username }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Full Name:</div>
+            <div class="info-value">{{ user[2] if user else session.user_fullname }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Email:</div>
+            <div class="info-value">{{ user[3] if user else session.user_email }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Role:</div>
+            <div class="info-value">{{ user[4]|capitalize if user else session.user_role|capitalize }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Status:</div>
+            <div class="info-value">{{ 'Active' if user[5] == 1 else 'Inactive' if user else 'Active' }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Last Login:</div>
+            <div class="info-value">{{ user[7] if user and user[7] else 'Never' }}</div>
+        </div>
+        
+        <a href="{{ url_for('change_password') }}">
+            <button class="btn-edit">Change Password</button>
+        </a>
+    </div>
+</div>
+{% endblock %}

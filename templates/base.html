@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 Clinic Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>🏥 Clinic Management System</h1>
+            <ul>
+                <li><a href="{{ url_for('dashboard') }}">📊 Dashboard</a></li>
+                <li><a href="{{ url_for('patients') }}">👥 Patients</a></li>
+                <li><a href="{{ url_for('appointments') }}">📅 Appointments</a></li>
+                <li><a href="{{ url_for('billing') }}">💰 Billing</a></li>
+                <li><a href="{{ url_for('reports') }}">📈 Reports</a></li>
+                
+                {% if session.user_role == 'admin' %}
+                <li><a href="{{ url_for('manage_users') }}">👑 Users</a></li>
+                <li><a href="{{ url_for('admin_dashboard') }}">📊 Admin</a></li>
+                {% endif %}
+                
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">👤 {{ session.user_fullname }}</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('profile') }}">👤 My Profile</a>
+                        <a href="{{ url_for('change_password') }}">🔒 Change Password</a>
+                        <hr>
+                        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+    
+    <style>
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            z-index: 1;
+            right: 0;
+        }
+        
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        hr {
+            margin: 5px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

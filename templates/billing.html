@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Billing Management</h2>
+
+<div class="data-table">
+    <h3>Invoices</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Invoice ID</th>
+                <th>Patient Name</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Payment Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bill in bills %}
+            <tr>
+                <td>{{ bill[0] }}</td>
+                <td>{{ bill[1] }}</td>
+                <td>${{ "%.2f"|format(bill[2]) }}</td>
+                <td>
+                    <span class="status {{ bill[3] }}">{{ bill[3] }}</span>
+                </td>
+                <td>{{ bill[4] if bill[4] else 'Not paid' }}</td>
+                <td>
+                    {% if bill[3] == 'pending' %}
+                    <a href="/pay_bill/{{ bill[0] }}" class="btn-small">Pay Now</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
